@@ -22,6 +22,83 @@
   box-sizing: border-box;
 }
 
+.about-page {
+  background: var(--bg2);
+  color: var(--text2);
+  min-height: 100vh;
+  padding: 3.5rem 1rem;
+  box-sizing: border-box;
+}
+
+.about-panel {
+  max-width: 1000px;
+}
+
+.about-panel .privacy-header h1 {
+  font-size: 3rem;
+}
+
+.about-intro {
+  margin: 1.5rem 0 2.5rem;
+}
+
+.about-eyebrow {
+  color: var(--accent2);
+  font-size: 0.8rem;
+}
+
+.about-intro p {
+  margin-top: 0.8rem;
+  color: var(--muted2);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.team-section h2 {
+  margin-bottom: 1.25rem;
+  color: var(--text2);
+  font-size: 1.5rem;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.team-card {
+  overflow: hidden;
+  border: 1px solid rgba(199, 149, 74, 0.2);
+  border-radius: var(--radius2);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(18, 18, 22, 0.7));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.team-card > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.team-card-info {
+  padding: 1rem 1.1rem 1.15rem;
+  border-top: 1px solid rgba(199, 149, 74, 0.25);
+}
+
+.team-card-info h3 {
+  color: var(--accent2);
+  font-size: 1.25rem;
+}
+
+.team-card-info p {
+  margin-top: 0.35rem;
+  color: var(--muted2);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 .ToC-page a {
   text-decoration: none;
   color: var(--accent2);
@@ -178,7 +255,13 @@
 @media (max-width: 768px) {
   .privacy-panel{ padding: 1.25rem; }
   .privacy-header h1{ font-size: 1.5rem; }
+  .about-panel .privacy-header h1{ font-size: 2rem; }
   .privacy-meta{ font-size: 0.85rem; }
+  .about-page{ padding: 2rem 0.75rem; }
+  .team-grid{ gap: 0.85rem; }
+  .team-card-info{ padding: 0.85rem; }
+  .team-card-info h3{ font-size: 1.1rem; }
+  .team-card-info p{ font-size: 0.8rem; }
   .join_text{ font-size: 2em;}
   .career_text{ 
     font-size: 1em;
@@ -189,6 +272,7 @@
 @media (max-width: 420px) {
   .privacy-page{ padding: 2rem 0.75rem; }
   .privacy-panel{ padding: 1rem; }
+  .team-grid{ grid-template-columns: 1fr; }
   .toc a{ padding: 0.3rem 0.5rem; font-size: 0.85rem }
     .career_text{ 
     font-size: 0.6em;

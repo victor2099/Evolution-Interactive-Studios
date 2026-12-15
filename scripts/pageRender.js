@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const homepage = document.querySelector("#homepage");
+  const about = document.querySelector("#about-us");
   const privacy = document.querySelector("#privacy");
   const toc = document.querySelector("#ToC");
   const careers = document.querySelector("#careers");
@@ -8,13 +9,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const mainNavbar = document.querySelector("#navbar");
   const originalUrl = window.location.href;
   const privacyBtn = document.querySelectorAll(".privacy_link");
+  const aboutBtn = document.querySelectorAll(".about_link");
   const tocBtn = document.querySelectorAll(".toc_link");
   const careersBtn = document.querySelectorAll(".careers_link");
 
   function showSection(elToShow) {
     if (!elToShow) return;
     // hide others
-    [homepage, privacy, toc, careers].forEach((el) => {
+    [homepage, about, privacy, toc, careers].forEach((el) => {
       if (!el) return;
       if (el === elToShow) {
         el.classList.remove("disabled");
@@ -25,17 +27,21 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // determine whether this is a panel (privacy or ToC)
+    // determine whether this is a panel page
     const isPanel =
-      elToShow === privacy || elToShow === toc || elToShow === careers;
+      elToShow === about ||
+      elToShow === privacy ||
+      elToShow === toc ||
+      elToShow === careers;
 
-    // toggle the small section navbar for privacy or toc
+    // toggle the small section navbar for panel pages
     if (sectionNav) {
       if (isPanel) {
         sectionNav.classList.remove("disabled");
         sectionNav.setAttribute("aria-hidden", "false");
         if (sectionTitle) {
-          if (elToShow === privacy) sectionTitle.textContent = "Privacy Policy";
+          if (elToShow === about) sectionTitle.textContent = "About Us";
+          else if (elToShow === privacy) sectionTitle.textContent = "Privacy Policy";
           else if (elToShow === toc)
             sectionTitle.textContent = "Terms & Conditions";
           else if (elToShow === careers) sectionTitle.textContent = "Careers";
@@ -56,13 +62,14 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    // update URL when privacy or ToC is shown; restore original when back
+    // Keep panel navigation on the current site URL and restore the original
+    // location when returning to the homepage.
     try {
       if (isPanel) {
         history.replaceState(
           {},
           "",
-          "http://127.0.0.1:5500/Evolution-Studios/app/"
+          `${window.location.pathname}${window.location.search}#${elToShow.id}`
         );
       } else {
         history.replaceState({}, "", originalUrl);
@@ -76,6 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (
     homepage &&
     !homepage.classList.contains("showing") &&
+    !about?.classList.contains("showing") &&
     !privacy.classList.contains("showing") &&
     !toc?.classList.contains("showing") &&
     !careers?.classList.contains("showing")
@@ -87,6 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ensure section nav visibility matches initial section
   if (sectionNav) {
     const initialPanel =
+      about?.classList.contains("showing") ||
       privacy.classList.contains("showing") ||
       toc?.classList.contains("showing") ||
       careers?.classList.contains("showing");
@@ -102,6 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ensure main navbar initial visibility: only on homepage
   if (mainNavbar) {
     const initialPanel =
+      about?.classList.contains("showing") ||
       privacy.classList.contains("showing") ||
       toc?.classList.contains("showing") ||
       careers?.classList.contains("showing");
@@ -113,6 +123,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // privacy links: there may be multiple, so attach to all
+  aboutBtn.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (about) {
+        if (about.classList.contains("showing")) showSection(homepage);
+        else showSection(about);
+      }
+    });
+  });
+
   privacyBtn.forEach((btn) => {
     if (!btn) return;
     btn.addEventListener("click", (e) => {
