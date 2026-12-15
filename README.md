@@ -30,6 +30,14 @@ You can use Live Server to see the application live
 ## Usage
 The SPA is designed to be easily extensible. To add a new game to the studio's portfolio, you can simply update the containers in the Homepage html file.
 
+## Search indexing
+
+The production deployment serves the site at `https://evolution-interactive-studios.vercel.app/app/`.
+The root-level `robots.txt` allows crawling and points to `sitemap.xml`, which lists that homepage.
+The About, Games, Connect, Privacy Policy, Terms, and Careers sections are client-side content on the
+same page, not separate crawlable URLs. Update `sitemap.xml` if the site gains independently
+accessible pages or its production URL changes.
+
 ## License
 This project is licensed under the MIT License. See the LICENSE file for details.
 
